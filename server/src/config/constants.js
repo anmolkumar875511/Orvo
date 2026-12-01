@@ -1,0 +1,46 @@
+export const AGENTS = Object.freeze({
+  PLANNER: 'planner',
+  RESEARCHER: 'researcher',
+  ANALYST: 'analyst',
+  FACT_CHECKER: 'factChecker',
+  CRITIC: 'critic',
+  SUMMARIZER: 'summarizer',
+});
+
+export const MODEL_TIER = Object.freeze({ FAST: 'fast', SMART: 'smart' });
+
+export const AGENT_TIER = Object.freeze({
+  [AGENTS.PLANNER]: MODEL_TIER.FAST,
+  [AGENTS.RESEARCHER]: MODEL_TIER.FAST,
+  [AGENTS.ANALYST]: MODEL_TIER.FAST,
+  [AGENTS.FACT_CHECKER]: MODEL_TIER.FAST,
+  [AGENTS.CRITIC]: MODEL_TIER.SMART,
+  [AGENTS.SUMMARIZER]: MODEL_TIER.SMART,
+});
+
+export const AGENT_MAX_TOKENS = Object.freeze({
+  [AGENTS.PLANNER]: 800,
+  [AGENTS.RESEARCHER]: 1200,
+  [AGENTS.ANALYST]: 1200,
+  [AGENTS.FACT_CHECKER]: 1200,
+  [AGENTS.CRITIC]: 1000,
+  [AGENTS.SUMMARIZER]: 2000,
+});
+
+export const EVENT_TYPES = Object.freeze([
+  'plan:created',
+  'task:started',
+  'tool:called',
+  'tool:result',
+  'claim:added',
+  'task:done',
+  'factcheck:result',
+  'critic:challenge',
+  'round:started',
+  'report:ready',
+  'run:failed',
+]);
+
+export const TERMINAL_EVENTS = Object.freeze(['report:ready', 'run:failed']);
+
+export const API_PREFIX = '/api/v1';
