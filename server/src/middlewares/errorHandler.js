@@ -14,6 +14,14 @@ const normalize = (err) => {
     const details = err.issues.map((i) => ({ path: i.path.join('.'), message: i.message }));
     return new AppError('Invalid request', 400, { code: 'VALIDATION_ERROR', details });
   }
+  if (err.name === 'MulterError') {
+    const tooBig = err.code === 'LIMIT_FILE_SIZE';
+    return new AppError(
+      tooBig ? 'File is too large (10 MB max)' : err.message,
+      tooBig ? 413 : 400,
+      { code: tooBig ? 'FILE_TOO_LARGE' : 'UPLOAD_ERROR' },
+    );
+  }
   if (err.type === 'entity.parse.failed') {
     return new AppError('Request body is not valid JSON', 400, { code: 'BAD_JSON' });
   }
