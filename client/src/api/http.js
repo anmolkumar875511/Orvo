@@ -9,13 +9,13 @@ export class ApiError extends Error {
   }
 }
 
-const request = async (path, { method = 'GET', body, signal } = {}) => {
+const request = async (path, { method = 'GET', body, form, signal } = {}) => {
   let res;
   try {
     res = await fetch(`${API_URL}${path}`, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      body: form ?? (body ? JSON.stringify(body) : undefined),
       signal,
     });
   } catch (err) {
@@ -37,5 +37,6 @@ const request = async (path, { method = 'GET', body, signal } = {}) => {
 export const http = {
   get: (path, options) => request(path, options),
   post: (path, body, options) => request(path, { ...options, method: 'POST', body }),
+  upload: (path, form, options) => request(path, { ...options, method: 'POST', form }),
   delete: (path, options) => request(path, { ...options, method: 'DELETE' }),
 };
