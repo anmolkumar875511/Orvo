@@ -71,3 +71,26 @@ export const DOCUMENTS = Object.freeze({
   MIN_SCORE: 0.15,
   DEFAULT_TOP_K: 4,
 });
+
+export const CLAIM_STATUS = Object.freeze({
+  VERIFIED: 'verified',
+  CONFLICTING: 'conflicting',
+  UNCERTAIN: 'uncertain',
+});
+
+export const PLANNABLE_AGENTS = Object.freeze([AGENTS.RESEARCHER, AGENTS.ANALYST]);
+
+export const AGENT_LIMITS = Object.freeze({
+  MAX_PLAN_TASKS: 6,
+  MAX_CALLS_PER_TURN: 3,
+  MAX_OBSERVATION_CHARS: 6000,
+  MAX_CLAIMS_PER_TASK: 6,
+  FACT_CHECK_BATCH: 8,
+  // Tool turns an agent may take before it must give its final answer.
+  TOOL_ROUNDS: Object.freeze({
+    [AGENTS.RESEARCHER]: 2,
+    [AGENTS.ANALYST]: 2,
+    [AGENTS.FACT_CHECKER]: 2,
+    [AGENTS.CRITIC]: 2,
+  }),
+});
