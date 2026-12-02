@@ -31,3 +31,23 @@ export const validateTaskGraph = (tasks) => {
   }
   return null;
 };
+
+const TERMINAL = new Set(['done', 'failed', 'skipped']);
+
+// Which pending tasks can start now, and which must be skipped.
+// A task waits until all its dependencies are finished. It runs if it has no dependencies or
+// at least one dependency succeeded. If every dependency failed or was skipped, it is skipped.
+export const nextBatch = (tasks, statusOf) => {
+  const ready = [];
+  const skip = [];
+
+  for (const task of tasks) {
+    if (statusOf(task.id) !== 'pending') continue;
+    const deps = task.dependsOn ?? [];
+    const states = deps.map(statusOf);
+    if (!states.every((state) => TERMINAL.has(state))) continue;
+    if (deps.length && !states.includes('done')) skip.push(task);
+    else ready.push(task);
+  }
+  return { ready, skip };
+};

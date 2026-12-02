@@ -82,7 +82,7 @@ export const createRunContext = ({
     };
     claims.set(claim.id, claim);
     claimByText.set(key, claim.id);
-    emit('claim:added', { id: claim.id, text, sourceIds: valid }, agent);
+    emit('claim:added', { id: claim.id, text, sourceIds: valid, taskId }, agent);
     return structuredClone(claim);
   };
 
