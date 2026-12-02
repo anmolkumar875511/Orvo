@@ -11,3 +11,13 @@ export const connectDb = async () => {
 };
 
 export const disconnectDb = () => mongoose.disconnect();
+
+export const isDbReady = () => mongoose.connection.readyState === 1;
+
+export const assertDbReady = () => {
+  if (!isDbReady()) {
+    throw new AppError('Database is not connected. Set MONGO_URI and restart the server.', 503, {
+      code: 'DB_UNAVAILABLE',
+    });
+  }
+};

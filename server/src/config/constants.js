@@ -94,3 +94,30 @@ export const AGENT_LIMITS = Object.freeze({
     [AGENTS.CRITIC]: 2,
   }),
 });
+
+export const RESEARCH_STATUS = Object.freeze({
+  PLANNING: 'planning',
+  RUNNING: 'running',
+  CRITIQUING: 'critiquing',
+  DONE: 'done',
+  FAILED: 'failed',
+  CANCELLED: 'cancelled',
+});
+
+export const TASK_STATUS = Object.freeze({
+  PENDING: 'pending',
+  RUNNING: 'running',
+  DONE: 'done',
+  FAILED: 'failed',
+  SKIPPED: 'skipped',
+});
+
+export const ORCHESTRATOR = Object.freeze({
+  MAX_ACTIVE_RUNS: 3,
+  VERIFY_TASK_ID: 'verify',
+  REPORT_TASK_ID: 'report',
+  MIN_QUERY_LENGTH: 5,
+  MAX_QUERY_LENGTH: 1000,
+  MAX_DOCUMENTS: 10,
+  HISTORY_LIMIT: 20,
+});
