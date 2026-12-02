@@ -24,6 +24,7 @@ const schema = z.object({
   MAX_CRITIC_ROUNDS: z.coerce.number().int().min(0).default(2),
 
   TAVILY_API_KEY: z.string().default(''),
+  TOOL_TIMEOUT_MS: z.coerce.number().int().positive().default(20_000),
 });
 
 const parsed = schema.safeParse(process.env);

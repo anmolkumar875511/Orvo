@@ -44,3 +44,30 @@ export const EVENT_TYPES = Object.freeze([
 export const TERMINAL_EVENTS = Object.freeze(['report:ready', 'run:failed']);
 
 export const API_PREFIX = '/api/v1';
+
+export const TOOLS = Object.freeze({
+  WEB_SEARCH: 'webSearch',
+  WIKIPEDIA: 'wikipedia',
+  CALCULATOR: 'calculator',
+  DOC_RETRIEVAL: 'docRetrieval',
+});
+
+export const TOOL_ACCESS = Object.freeze({
+  [AGENTS.PLANNER]: [],
+  [AGENTS.RESEARCHER]: [TOOLS.WEB_SEARCH, TOOLS.WIKIPEDIA, TOOLS.DOC_RETRIEVAL],
+  [AGENTS.ANALYST]: [TOOLS.CALCULATOR],
+  [AGENTS.FACT_CHECKER]: [TOOLS.WEB_SEARCH, TOOLS.DOC_RETRIEVAL],
+  [AGENTS.CRITIC]: [TOOLS.WEB_SEARCH],
+  [AGENTS.SUMMARIZER]: [],
+});
+
+export const DOCUMENTS = Object.freeze({
+  MAX_UPLOAD_BYTES: 10 * 1024 * 1024,
+  ALLOWED_EXTENSIONS: ['.pdf', '.txt', '.md'],
+  CHUNK_SIZE: 800,
+  CHUNK_OVERLAP: 100,
+  MAX_CHUNKS: 300,
+  EMBED_BATCH: 64,
+  MIN_SCORE: 0.15,
+  DEFAULT_TOP_K: 4,
+});
