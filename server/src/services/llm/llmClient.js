@@ -1,9 +1,9 @@
 import { AGENT_MAX_TOKENS, AGENT_TIER } from '../../config/constants.js';
 import { env } from '../../config/env.js';
 import { AppError } from '../../utils/AppError.js';
+import { createCache, hashKey } from '../../utils/cache.js';
 import * as aipipe from './aipipe.provider.js';
 import { guardJson } from './jsonGuard.js';
-import { createCache, hashKey } from './llmCache.js';
 
 const JSON_RULE = {
   role: 'system',
@@ -93,6 +93,9 @@ export const createLlmClient = ({
 
   // Each text is embedded once. Cached vectors are reused and only new texts hit the API.
   const embed = async (texts) => {
+    if (!embeddingModel) {
+      throw new AppError('EMBEDDING_MODEL is not set', 500, { code: 'CONFIG_ERROR' });
+    }
     const keys = texts.map((text) => hashKey(embeddingModel, text));
     const pending = new Map();
     keys.forEach((key, i) => {
