@@ -1,0 +1,45 @@
+# Render Blueprint for the API. The client goes to Vercel (see docs/DEPLOY.md).
+services:
+  - type: web
+    name: orvo-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: 1
+      # Secrets and addresses: fill these in the Render dashboard.
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: AIPIPE_TOKEN
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: LLM_MODEL_FAST
+        sync: false
+      - key: LLM_MODEL_SMART
+        sync: false
+      - key: EMBEDDING_MODEL
+        sync: false
+      # Keep runs small so the free AI Pipe quota lasts.
+      - key: MAX_LLM_CALLS_PER_RUN
+        value: 30
+      - key: MAX_TOOL_CALLS_PER_RUN
+        value: 25
+      - key: MAX_TOKENS_PER_RUN
+        value: 60000
+      - key: MAX_CRITIC_ROUNDS
+        value: 2
+      # Set to true for a public demo that only shows saved runs.
+      - key: READ_ONLY
+        value: false
