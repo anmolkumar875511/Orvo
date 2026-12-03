@@ -1,6 +1,12 @@
 import { useMemo } from 'react';
 import { useRunStore } from '../store/runStore.js';
-import { isTerminal, selectAgents, selectProgress, selectTaskList } from '../store/runSelectors.js';
+import {
+  isTerminal,
+  selectAgents,
+  selectCritiqueRounds,
+  selectProgress,
+  selectTaskList,
+} from '../store/runSelectors.js';
 import { toFeed } from '../utils/feed.js';
 import { useResearch } from './useResearch.js';
 import { useRunStream } from './useRunStream.js';
@@ -28,6 +34,7 @@ export const useRunView = (id) => {
       tasks: selectTaskList(live),
       progress: selectProgress(live),
       feed: toFeed({ events: live.events, toolCalls: live.toolCalls }),
+      rounds: selectCritiqueRounds(live),
     }),
     [live],
   );
@@ -43,6 +50,9 @@ export const useRunView = (id) => {
     error: live.error ?? saved?.error ?? null,
     query: saved?.query ?? null,
     report: saved?.report ?? null,
+    rounds: saved?.report?.rounds?.length ? saved.report.rounds : derived.rounds,
+    memories: saved?.memoriesUsed?.length ? saved.memoriesUsed : live.memories,
+    live,
     savedSources: saved?.sources ?? [],
     usage: saved?.usage ?? null,
     notFound: research.error?.status === 404,
