@@ -56,4 +56,29 @@ export const summarizerOutputSchema = z.object({
   answer: text(3000),
   keyTakeaways: z.array(text(300)).max(5).default([]),
   limitations: z.array(text(300)).max(4).default([]),
+  // Kept as memory for later runs.
+  summary: text(500).optional(),
+  topics: z.array(text(40)).max(5).default([]),
+});
+
+export const criticOutputSchema = z.object({
+  gaps: z.array(text(300)).max(5).default([]),
+  conflicts: z
+    .array(z.object({ description: text(300), claimIds: z.array(ref).max(6).default([]) }))
+    .max(5)
+    .default([]),
+  weakClaims: z
+    .array(z.object({ claimId: ref, reason: text(300) }))
+    .max(8)
+    .default([]),
+  followUpTasks: z
+    .array(
+      z.object({
+        agent: z.enum(['researcher', 'factChecker']),
+        goal: text(300),
+        claimIds: z.array(ref).max(8).default([]),
+      }),
+    )
+    .max(6)
+    .default([]),
 });
