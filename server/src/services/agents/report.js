@@ -35,6 +35,9 @@ export const buildReport = ({ output, claims, getSource, hasSource }) => {
     answer,
     keyTakeaways: output.keyTakeaways,
     limitations: output.limitations,
+    summary: output.summary ?? null,
+    topics: output.topics ?? [],
+    rounds: [],
     sections,
     sources: [...cited].filter(hasSource).map(getSource),
   };

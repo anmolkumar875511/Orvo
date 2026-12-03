@@ -15,7 +15,12 @@ export class Analyst extends BaseAgent {
   buildPrompt(task, context) {
     return {
       system: analystSystem,
-      user: analystUser({ query: context.query, task, inputs: context.inputsFor(task) }),
+      user: analystUser({
+        query: context.query,
+        task,
+        inputs: context.inputsFor(task),
+        memories: context.memories,
+      }),
     };
   }
 

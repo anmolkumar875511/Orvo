@@ -20,6 +20,7 @@ export class Summarizer extends BaseAgent {
         query: context.query,
         claims: context.allClaims(),
         analysis: context.allOutputs().filter((o) => o.agent === AGENTS.ANALYST),
+        critiques: context.allCritiques(),
       }),
     };
   }
