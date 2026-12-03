@@ -38,3 +38,13 @@ export const selectProgress = (state) => {
   const finished = tasks.filter((t) => ['done', 'failed', 'skipped'].includes(t.status)).length;
   return { finished, total: tasks.length };
 };
+
+// Critic rounds with the live status of each follow-up task.
+export const selectCritiqueRounds = (state) =>
+  state.critiques.map((round) => ({
+    ...round,
+    followUps: round.followUps.map((f) => ({
+      ...f,
+      status: state.tasks[f.id]?.status ?? f.status,
+    })),
+  }));

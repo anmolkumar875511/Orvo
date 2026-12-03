@@ -10,6 +10,8 @@ export const initialRunState = (runId = null) => ({
   taskOrder: [],
   toolCalls: [],
   claims: [],
+  critiques: [],
+  memories: [],
   factcheck: null,
   error: null,
   events: [],
@@ -51,6 +53,7 @@ export const reduceEvent = (state, event) => {
         ...next,
         planned: true,
         status: 'running',
+        memories: payload.memories ?? [],
         tasks: { ...next.tasks, ...tasks },
         taskOrder: [...new Set([...next.taskOrder, ...payload.tasks.map((t) => t.id)])],
       };
@@ -61,6 +64,9 @@ export const reduceEvent = (state, event) => {
       return patchTask(next, payload.taskId, {
         status: 'running',
         goal: payload.goal ?? next.tasks[payload.taskId].goal,
+        dependsOn: payload.dependsOn ?? next.tasks[payload.taskId].dependsOn,
+        spawnedBy: payload.spawnedBy ?? next.tasks[payload.taskId].spawnedBy ?? null,
+        round: payload.round ?? 1,
         startedAt: ts,
       });
 
@@ -118,6 +124,20 @@ export const reduceEvent = (state, event) => {
 
     case 'round:started':
       return { ...next, round: payload.round };
+
+    case 'critic:challenge': {
+      const { round, taskId, gaps = [], conflicts = [], weakClaims = [], followUps = [] } = payload;
+      const entry = { round, taskId, gaps, conflicts, weakClaims, followUps };
+      let withTasks = next;
+      for (const f of followUps) {
+        withTasks = ensureTask(withTasks, f.id, f.agent, f.goal);
+        withTasks = patchTask(withTasks, f.id, { spawnedBy: taskId, round, goal: f.goal });
+      }
+      return {
+        ...withTasks,
+        critiques: [...withTasks.critiques.filter((c) => c.round !== round), entry],
+      };
+    }
 
     case 'report:ready':
       return { ...next, status: 'done' };
