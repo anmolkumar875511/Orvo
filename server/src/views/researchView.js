@@ -1,5 +1,3 @@
-import { ORCHESTRATOR } from '../config/constants.js';
-
 const iso = (value) => (value ? new Date(value).toISOString() : null);
 
 const taskView = (task) => ({
@@ -7,6 +5,7 @@ const taskView = (task) => ({
   agent: task.agent,
   goal: task.goal,
   dependsOn: task.dependsOn,
+  spawnedBy: task.spawnedBy ?? null,
   status: task.status,
   round: task.round,
   output: task.output,
@@ -33,7 +32,10 @@ const sourceView = (source) => ({
   domain: source.domain,
   publishedAt: iso(source.publishedAt),
   snippet: source.snippet,
-  score: source.score,
+  credibility: source.credibility ?? null,
+  relevance: source.relevance ?? null,
+  freshness: source.freshness ?? null,
+  score: source.score ?? null,
 });
 
 export const researchView = ({ research, tasks, claims, sources }) => ({
@@ -41,6 +43,8 @@ export const researchView = ({ research, tasks, claims, sources }) => ({
   query: research.query,
   status: research.status,
   round: research.round,
+  rounds: research.rounds ?? [],
+  memoriesUsed: research.memoriesUsed ?? [],
   plan: research.plan,
   report: research.finalReport,
   error: research.error,
@@ -63,25 +67,18 @@ export const researchSummaryView = (research) => ({
   finishedAt: iso(research.finishedAt),
 });
 
-// Planned tasks come first, then "verify" (after all of them), then "report" (after verify).
-export const graphView = (tasks) => {
-  const { VERIFY_TASK_ID: verify, REPORT_TASK_ID: report } = ORCHESTRATOR;
-  const planned = tasks.filter((t) => t.key !== verify && t.key !== report);
-
-  const nodes = tasks.map((t) => ({
+// Every task carries its real dependencies (including verify, critic and report), so the
+// graph is just those links. Follow-up tasks also get a dashed link from the Critic that asked.
+export const graphView = (tasks) => ({
+  nodes: tasks.map((t) => ({
     id: t.key,
     agent: t.agent,
     goal: t.goal,
     status: t.status,
     round: t.round,
-  }));
-
-  const edges = planned.flatMap((t) => t.dependsOn.map((dep) => ({ from: dep, to: t.key })));
-  if (tasks.some((t) => t.key === verify)) {
-    edges.push(...planned.map((t) => ({ from: t.key, to: verify })));
-  }
-  if (tasks.some((t) => t.key === report) && tasks.some((t) => t.key === verify)) {
-    edges.push({ from: verify, to: report });
-  }
-  return { nodes, edges };
-};
+  })),
+  edges: tasks.flatMap((t) => [
+    ...t.dependsOn.map((dep) => ({ from: dep, to: t.key, kind: 'dependency' })),
+    ...(t.spawnedBy ? [{ from: t.spawnedBy, to: t.key, kind: 'followup' }] : []),
+  ]),
+});
