@@ -26,7 +26,7 @@ export function RunHeader({
   const badge = STATUS[status] ?? STATUS.running;
 
   return (
-    <header className="mb-8 space-y-3">
+    <header className="mb-6 space-y-3 sm:mb-8">
       <div className="flex flex-wrap items-center gap-3">
         <Badge tone={badge.tone} dot>
           {badge.label}
@@ -52,7 +52,9 @@ export function RunHeader({
         </div>
       </div>
       {query ? (
-        <h1 className="max-w-3xl text-2xl font-semibold leading-snug tracking-tight">{query}</h1>
+        <h1 className="max-w-3xl break-words text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+          {query}
+        </h1>
       ) : (
         <Skeleton className="h-8 w-2/3" />
       )}

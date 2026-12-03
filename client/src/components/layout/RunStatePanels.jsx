@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Button, Card, Notice } from '../ui';
+import { Button, Card, Notice, Skeleton } from '../ui';
 
 export function WaitingForReport({ progress, onShowActivity }) {
   return (
@@ -45,6 +45,23 @@ export function RunMissing() {
           Start a new one
         </Button>
       </Link>
+    </Card>
+  );
+}
+
+export function ReportSkeleton() {
+  return (
+    <Card role="status" aria-label="Loading report" className="space-y-4 py-6">
+      <Skeleton className="h-6 w-2/3" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-4/5" />
+      </div>
+      <div className="space-y-2 pt-2">
+        <Skeleton className="h-16 w-full rounded-xl" />
+        <Skeleton className="h-16 w-full rounded-xl" />
+      </div>
     </Card>
   );
 }
