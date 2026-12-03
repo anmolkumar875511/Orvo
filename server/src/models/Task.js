@@ -14,6 +14,8 @@ const taskSchema = new mongoose.Schema({
   dependsOn: { type: [String], default: [] },
   status: { type: String, enum: Object.values(TASK_STATUS), default: TASK_STATUS.PENDING },
   round: { type: Number, default: 1 },
+  // The Critic task that asked for this one (follow-up tasks only).
+  spawnedBy: { type: String, default: null },
   output: { type: mongoose.Schema.Types.Mixed, default: null },
   error: { type: String, default: null },
   startedAt: { type: Date, default: null },

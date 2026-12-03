@@ -14,6 +14,8 @@ const researchSchema = new mongoose.Schema(
     plan: { type: mongoose.Schema.Types.Mixed, default: null },
     finalReport: { type: mongoose.Schema.Types.Mixed, default: null },
     round: { type: Number, default: 1 },
+    rounds: { type: [mongoose.Schema.Types.Mixed], default: [] },
+    memoriesUsed: { type: [mongoose.Schema.Types.Mixed], default: [] },
     usage: { type: mongoose.Schema.Types.Mixed, default: null },
     error: {
       type: new mongoose.Schema({ message: String, code: String }, { _id: false }),
