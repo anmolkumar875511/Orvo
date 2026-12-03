@@ -39,7 +39,16 @@ export const runTask = async ({ run, task }) => {
   const tracker = trackTask({ context, budget, taskKey: task.id });
 
   await repo.updateTask(id, task.id, { status: TASK_STATUS.RUNNING, startedAt: new Date() });
-  emit('task:started', { agent: task.agent, payload: { taskId: task.id, goal: task.goal } });
+  emit('task:started', {
+    agent: task.agent,
+    payload: {
+      taskId: task.id,
+      goal: task.goal,
+      dependsOn: task.dependsOn ?? [],
+      spawnedBy: task.spawnedBy ?? null,
+      round: task.round ?? 1,
+    },
+  });
 
   let result = null;
   let error = null;

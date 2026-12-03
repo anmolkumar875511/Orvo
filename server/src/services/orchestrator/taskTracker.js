@@ -37,5 +37,15 @@ export const trackTask = ({ context, budget, taskKey }) => {
     return context.emit(type, { taskId: taskKey, ...payload }, agent);
   };
 
-  return { context: { ...context, budget: trackedBudget, emit }, usage, toolCalls };
+  const registerSource = (source) => {
+    const id = context.registerSource(source);
+    context.tagSource(id, taskKey);
+    return id;
+  };
+
+  return {
+    context: { ...context, budget: trackedBudget, emit, registerSource },
+    usage,
+    toolCalls,
+  };
 };

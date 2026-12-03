@@ -45,6 +45,7 @@ export const researchRepo = {
         dependsOn: t.dependsOn ?? [],
         status: t.status ?? TASK_STATUS.PENDING,
         round: t.round ?? 1,
+        spawnedBy: t.spawnedBy ?? null,
       })),
     ),
 
@@ -85,6 +86,10 @@ export const researchRepo = {
             domain: s.domain,
             publishedAt: s.publishedAt ? new Date(s.publishedAt) : null,
             snippet: s.snippet,
+            credibility: s.credibility,
+            relevance: s.relevance,
+            freshness: s.freshness,
+            score: s.score,
           })),
         ),
     ]);

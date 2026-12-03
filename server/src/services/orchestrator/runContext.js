@@ -36,6 +36,8 @@ export const createRunContext = ({
   const claims = new Map();
   const claimByText = new Map();
   const outputs = new Map();
+  const sourceTasks = new Map();
+  const critiques = [];
 
   const registerSource = (source) => {
     const key = normalizeUrl(source.url);
@@ -49,12 +51,26 @@ export const createRunContext = ({
       domain: source.domain,
       publishedAt: source.publishedAt ?? null,
       snippet: source.snippet ?? '',
+      credibility: null,
+      relevance: null,
+      freshness: null,
+      score: null,
     });
     sourceByUrl.set(key, id);
     return id;
   };
 
   const getSource = (id) => sources.get(id);
+
+  // Remember which task first found a source, so its score can use that task's goal.
+  const tagSource = (id, taskId) => {
+    if (sources.has(id) && !sourceTasks.has(id)) sourceTasks.set(id, taskId);
+  };
+
+  const setSourceScores = (id, scores) => {
+    const source = sources.get(id);
+    if (source) Object.assign(source, scores);
+  };
 
   const emit = (type, payload, agent = null) => publish?.(type, { agent, payload });
 
@@ -106,6 +122,16 @@ export const createRunContext = ({
     return list.filter(Boolean);
   };
 
+  const addCritique = (entry) => {
+    critiques.push(entry);
+    return structuredClone(entry);
+  };
+
+  const updateCritique = (round, patch) => {
+    const entry = critiques.find((c) => c.round === round);
+    if (entry) Object.assign(entry, patch);
+  };
+
   return {
     runId,
     query,
@@ -115,6 +141,9 @@ export const createRunContext = ({
     emit,
     registerSource,
     getSource,
+    tagSource,
+    sourceTask: (id) => sourceTasks.get(id) ?? null,
+    setSourceScores,
     hasSource: (id) => sources.has(id),
     allSources: () => [...sources.values()].map((s) => ({ ...s })),
     addClaim,
@@ -124,6 +153,9 @@ export const createRunContext = ({
     setOutput,
     outputOf,
     allOutputs: () => [...outputs.values()],
+    addCritique,
+    updateCritique,
+    allCritiques: () => structuredClone(critiques),
     inputsFor,
   };
 };
