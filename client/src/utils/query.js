@@ -9,6 +9,7 @@ export const validateQuery = (text) => {
   return null;
 };
 
+// The three demo questions. Each one shows a different strength (see docs/DEMO.md).
 export const EXAMPLE_QUERIES = [
   {
     label: 'Conflicting evidence',
@@ -23,6 +24,9 @@ export const EXAMPLE_QUERIES = [
   {
     label: 'Uses your document',
     query:
-      'Summarize the main findings of my uploaded document and check them against other sources.',
+      'Using my uploaded pilot report, did the four-day work week improve productivity, and do independent studies agree?',
+    needsDocument: true,
   },
 ];
+
+export const findExample = (text) => EXAMPLE_QUERIES.find((example) => example.query === text);

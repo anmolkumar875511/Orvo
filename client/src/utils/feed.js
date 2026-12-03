@@ -56,9 +56,23 @@ export const toFeed = ({ events, toolCalls }) => {
       case 'round:started':
         items.push({ ...base, kind: 'round', title: `Round ${payload.round} started` });
         break;
-      case 'critic:challenge':
-        items.push({ ...base, kind: 'critic', tone: 'warn', title: 'Critic raised a challenge' });
+      case 'critic:challenge': {
+        const { gaps = [], conflicts = [], weakClaims = [], followUps = [] } = payload;
+        const issues = gaps.length + conflicts.length + weakClaims.length;
+        const more = followUps.length;
+        items.push({
+          ...base,
+          kind: 'critic',
+          tone: more ? 'warn' : 'ok',
+          title: more
+            ? `Critic asked for ${more} follow-up task(s)`
+            : 'Critic found nothing serious',
+          detail: [issues ? `${issues} issue(s) raised` : null, ...followUps.map((f) => f.goal)]
+            .filter(Boolean)
+            .join(' · '),
+        });
         break;
+      }
       case 'report:ready':
         items.push({
           ...base,
