@@ -22,3 +22,17 @@
     }
   }
 }
+
+@layer components {
+  .flash {
+    animation: flash 1.4s ease-out;
+  }
+  @keyframes flash {
+    from {
+      background-color: var(--accent-soft);
+    }
+    to {
+      background-color: transparent;
+    }
+  }
+}
