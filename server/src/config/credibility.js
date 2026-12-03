@@ -1,0 +1,73 @@
+// Editable source lists. Hosts match the domain itself and any subdomain of it.
+export const CREDIBILITY = Object.freeze({
+  TIERS: Object.freeze({
+    government: 0.95,
+    peerReviewed: 0.92,
+    academic: 0.9,
+    majorNews: 0.8,
+    document: 0.7,
+    reference: 0.65,
+    organization: 0.6,
+    company: 0.5,
+    blog: 0.25,
+    forum: 0.2,
+  }),
+
+  HOSTS: Object.freeze({
+    government: [
+      'who.int',
+      'un.org',
+      'europa.eu',
+      'worldbank.org',
+      'imf.org',
+      'oecd.org',
+      'nic.in',
+    ],
+    peerReviewed: [
+      'nature.com',
+      'science.org',
+      'thelancet.com',
+      'nejm.org',
+      'bmj.com',
+      'cell.com',
+      'plos.org',
+      'jamanetwork.com',
+      'springer.com',
+      'wiley.com',
+      'sciencedirect.com',
+      'arxiv.org',
+    ],
+    majorNews: [
+      'reuters.com',
+      'apnews.com',
+      'bbc.com',
+      'bbc.co.uk',
+      'nytimes.com',
+      'wsj.com',
+      'ft.com',
+      'economist.com',
+      'theguardian.com',
+      'washingtonpost.com',
+      'bloomberg.com',
+      'npr.org',
+      'thehindu.com',
+    ],
+    reference: ['wikipedia.org', 'britannica.com'],
+    blog: [
+      'medium.com',
+      'substack.com',
+      'blogspot.com',
+      'wordpress.com',
+      'tumblr.com',
+      'wixsite.com',
+    ],
+    forum: ['reddit.com', 'quora.com', 'answers.com', 'yahoo.com'],
+  }),
+
+  // Matched against the whole host name.
+  PATTERNS: Object.freeze({
+    government: [/\.gov$/, /\.gov\.[a-z]{2}$/, /\.mil$/, /\.gouv\.[a-z]{2}$/, /\.go\.[a-z]{2}$/],
+    academic: [/\.edu$/, /\.edu\.[a-z]{2}$/, /\.ac\.[a-z]{2}$/],
+    forum: [/(^|\.)forum[s]?\./],
+  }),
+});

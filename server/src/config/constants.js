@@ -85,6 +85,7 @@ export const AGENT_LIMITS = Object.freeze({
   MAX_CALLS_PER_TURN: 3,
   MAX_OBSERVATION_CHARS: 6000,
   MAX_CLAIMS_PER_TASK: 6,
+  MAX_FOLLOW_UPS: 3,
   FACT_CHECK_BATCH: 8,
   // Tool turns an agent may take before it must give its final answer.
   TOOL_ROUNDS: Object.freeze({
@@ -121,3 +122,22 @@ export const ORCHESTRATOR = Object.freeze({
   MAX_DOCUMENTS: 10,
   HISTORY_LIMIT: 20,
 });
+
+export const SCORING = Object.freeze({
+  WEIGHTS: Object.freeze({ credibility: 0.45, relevance: 0.35, freshness: 0.2 }),
+  // Cosine similarity of related text usually falls between these two values.
+  RELEVANCE_FLOOR: 0.15,
+  RELEVANCE_CEIL: 0.7,
+  // Days after which a source counts half as fresh.
+  HALF_LIFE_DAYS: Object.freeze({ news: 45, general: 1095 }),
+  UNKNOWN_DATE_FRESHNESS: 0.5,
+  DEFAULT_SCORE: 0.5,
+});
+
+export const LABEL = Object.freeze({
+  MIN_INDEPENDENT: 2,
+  VERIFIED_MIN_AVG: 0.5,
+  CREDIBLE_MIN: 0.4,
+});
+
+export const MEMORY = Object.freeze({ TOP_K: 3, MIN_SCORE: 0.4, MAX_CANDIDATES: 300 });
