@@ -3,6 +3,27 @@ import { Badge, Card } from '../ui';
 
 const isLink = (url) => /^https?:\/\//.test(url);
 
+const scoreTone = (score) => (score >= 0.7 ? 'ok' : score >= 0.5 ? 'accent' : 'warn');
+
+function ScoreBadge({ source }) {
+  const parts = [
+    ['Credibility', source.credibility],
+    ['Relevance', source.relevance],
+    ['Freshness', source.freshness],
+  ].filter(([, value]) => value != null);
+
+  return (
+    <div className="mt-1.5">
+      <Badge tone={scoreTone(source.score)}>score {source.score}</Badge>
+      {parts.length > 0 && (
+        <p className="mt-1 text-[11px] text-muted">
+          {parts.map(([label, value]) => `${label} ${value}`).join(' · ')}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function SourceItem({ number, source }) {
   return (
     <li id={`ref-${number}`} tabIndex={-1} className="-mx-2 flex gap-3 rounded-lg p-2 outline-none">
@@ -25,11 +46,7 @@ function SourceItem({ number, source }) {
           {source.publishedAt && ` · ${formatDate(source.publishedAt)}`}
         </p>
         {source.snippet && <p className="mt-1 line-clamp-2 text-xs text-muted">{source.snippet}</p>}
-        {source.score != null && (
-          <Badge tone="accent" className="mt-1.5">
-            score {source.score}
-          </Badge>
-        )}
+        {source.score != null && <ScoreBadge source={source} />}
       </div>
     </li>
   );

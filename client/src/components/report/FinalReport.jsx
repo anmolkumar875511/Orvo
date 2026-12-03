@@ -3,6 +3,7 @@ import { CitationMarkdown } from './CitationMarkdown.jsx';
 import { CiteContext } from './citeContext.js';
 import { CiteButton } from './CiteButton.jsx';
 import { ClaimSections } from './ClaimSections.jsx';
+import { CriticRounds } from './CriticRounds.jsx';
 
 export function FinalReport({ report, references }) {
   const sourceById = useMemo(
@@ -10,6 +11,15 @@ export function FinalReport({ report, references }) {
     [report.sources],
   );
   const { numberOf } = references;
+  const claimTexts = useMemo(
+    () =>
+      new Map(
+        Object.values(report.sections)
+          .flat()
+          .map((c) => [c.id, c.text]),
+      ),
+    [report.sections],
+  );
 
   const renderCite = (id) => {
     const number = numberOf(id);
@@ -45,6 +55,8 @@ export function FinalReport({ report, references }) {
       )}
 
       <ClaimSections sections={report.sections} numberOf={numberOf} sourceById={sourceById} />
+
+      <CriticRounds rounds={report.rounds ?? []} claimText={(id) => claimTexts.get(id) ?? id} />
 
       {report.limitations.length > 0 && (
         <section aria-labelledby="limits" className="rounded-xl bg-accent-soft/60 p-4">
