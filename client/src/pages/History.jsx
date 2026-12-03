@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/layout/PageHeader.jsx';
-import { Badge, Button, Card, Notice, Skeleton } from '../components/ui';
+import { Badge, Button, EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { useHistory } from '../hooks/useHistory.js';
 import { timeAgo } from '../utils/format.js';
 
@@ -35,7 +35,7 @@ function HistoryRow({ item }) {
 }
 
 export default function History() {
-  const { data, isPending, error } = useHistory();
+  const { data, isPending, error, refetch } = useHistory();
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -52,16 +52,18 @@ export default function History() {
         </div>
       )}
 
-      {error && <Notice tone="bad">{error.message}</Notice>}
+      {error && <ErrorState error={error} onRetry={refetch} />}
 
       {data?.length === 0 && (
-        <Card className="space-y-3 py-10 text-center">
-          <p className="font-medium">No research yet</p>
-          <p className="text-sm text-muted">Your first question will show up here.</p>
-          <Link to="/">
-            <Button size="sm">Ask something</Button>
-          </Link>
-        </Card>
+        <EmptyState
+          title="No research yet"
+          description="Your first question will show up here."
+          action={
+            <Link to="/">
+              <Button size="sm">Ask something</Button>
+            </Link>
+          }
+        />
       )}
 
       {data?.length > 0 && (

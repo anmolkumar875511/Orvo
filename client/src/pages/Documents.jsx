@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { PageHeader } from '../components/layout/PageHeader.jsx';
-import { Button, Card, Notice, Skeleton } from '../components/ui';
+import { Button, Card, EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { useDeleteDocument, useDocuments, useUploadDocument } from '../hooks/useDocuments.js';
 import { formatBytes, timeAgo } from '../utils/format.js';
 
@@ -40,7 +40,7 @@ function DocumentRow({ doc, onDelete, deleting }) {
 
 export default function Documents() {
   const inputRef = useRef(null);
-  const { data, isPending, error } = useDocuments();
+  const { data, isPending, error, refetch } = useDocuments();
   const upload = useUploadDocument();
   const remove = useDeleteDocument();
 
@@ -57,7 +57,7 @@ export default function Documents() {
         description="Upload a PDF, text or Markdown file. Agents can search it and use it as a source."
       />
 
-      <div className="mb-6 flex items-center gap-4">
+      <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
         <input
           ref={inputRef}
           type="file"
@@ -72,21 +72,13 @@ export default function Documents() {
         <span className="text-xs text-muted">.pdf, .txt or .md · up to 10 MB</span>
       </div>
 
-      {upload.error && (
-        <Notice tone="bad" className="mb-6">
-          {upload.error.message}
-        </Notice>
-      )}
-      {remove.error && (
-        <Notice tone="bad" className="mb-6">
-          {remove.error.message}
-        </Notice>
-      )}
-
-      {isPending && <Skeleton className="h-24 rounded-xl" />}
-      {error && <Notice tone="bad">{error.message}</Notice>}
+      {isPending && <Skeleton className="h-24 rounded-xl" aria-label="Loading documents" />}
+      {error && <ErrorState error={error} onRetry={refetch} />}
       {data?.length === 0 && (
-        <Card className="py-10 text-center text-sm text-muted">No documents yet.</Card>
+        <EmptyState
+          title="No documents yet."
+          description="Upload a PDF, text or Markdown file and agents can search it as a source."
+        />
       )}
       {data?.length > 0 && (
         <Card className="px-4 py-1">
