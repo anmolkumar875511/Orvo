@@ -178,7 +178,6 @@ npm run dev:client    # http://localhost:5173
 | `TAVILY_API_KEY`                                                                             | Web search                                                          |
 | `CLIENT_URL`                                                                                 | Allowed web app origins, comma separated                            |
 | `MAX_LLM_CALLS_PER_RUN`, `MAX_TOOL_CALLS_PER_RUN`, `MAX_TOKENS_PER_RUN`, `MAX_CRITIC_ROUNDS` | Budget per run                                                      |
-| `READ_ONLY`, `TRUST_PROXY`                                                                   | For deployment (see [docs/DEPLOY.md](./docs/DEPLOY.md))             |
 
 The server starts without `MONGO_URI` in development, so you can work on the stream and client first.
 Try the live stream with no agents:
@@ -230,12 +229,6 @@ outputs and check the flow, including failures and the Critic loop. API tests us
 client tests cover the reducer, selectors, stream hook (with a fake `EventSource`), every
 component and page, and a contract test against a fixture built by the server's own code.
 GitHub Actions runs format check, lint, tests and the client build on every push.
-
-## Deploy and demo
-
-- [docs/DEPLOY.md](./docs/DEPLOY.md): MongoDB Atlas, Render, Vercel, and how to protect your quota
-- [docs/DEMO.md](./docs/DEMO.md): the three demo questions, a video script and the final checklist
-- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): how each part works in detail
 
 ## Limits and future work
 
