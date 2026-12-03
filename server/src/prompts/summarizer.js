@@ -10,8 +10,12 @@ Rules:
 - Say plainly what is verified, what sources disagree on, and what is still uncertain. Do not present uncertain claims as facts.
 - Keep "answer" under 250 words. Markdown is fine (short paragraphs or a short list).
 
+- "summary" is one or two plain sentences that say what was found. It is saved so future research can use it. Do not use source labels in it.
+- "topics" are up to 5 short topic words.
+- If the Critic left open issues, say so in "limitations".
+
 Reply with JSON only:
-{"title":"short title","answer":"markdown answer with [s1] citations","keyTakeaways":["up to 5 short points"],"limitations":["up to 4 honest limits of this research"]}`;
+{"title":"short title","answer":"markdown answer with [s1] citations","keyTakeaways":["up to 5 short points"],"limitations":["up to 4 honest limits of this research"],"summary":"1 to 2 sentences","topics":["topic"]}`;
 
 const section = (label, claims) =>
   `${label}:\n${
@@ -27,7 +31,19 @@ const section = (label, claims) =>
       : '(none)'
   }`;
 
-export const summarizerUser = ({ query, claims, analysis = [] }) =>
+const criticSection = (critiques) => {
+  const last = critiques.at(-1);
+  if (!last) return '';
+  const items = [
+    ...last.gaps.map((g) => `- Gap: ${g}`),
+    ...last.conflicts.map((c) => `- Conflict: ${c.description}`),
+  ];
+  return items.length
+    ? `Open issues from the Critic (round ${last.round}):\n${items.join('\n')}`
+    : '';
+};
+
+export const summarizerUser = ({ query, claims, analysis = [], critiques = [] }) =>
   [
     `Question: ${query}`,
     section(
@@ -43,6 +59,7 @@ export const summarizerUser = ({ query, claims, analysis = [] }) =>
       claims.filter((c) => c.status === CLAIM_STATUS.UNCERTAIN),
     ),
     analysis.length ? `Analyst notes:\n${formatFindings(analysis)}` : '',
+    criticSection(critiques),
   ]
     .filter(Boolean)
     .join('\n\n');

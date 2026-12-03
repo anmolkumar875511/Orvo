@@ -1,4 +1,4 @@
-import { formatClaims, formatFindings } from './shared.js';
+import { formatClaims, formatFindings, formatMemories } from './shared.js';
 
 export const analystSystem = `You are an Analyst. You compare results, find patterns and do calculations using the findings of earlier tasks.
 
@@ -14,12 +14,15 @@ Claim rules:
 - A claim you derive cites the source labels of the claims it comes from.
 - Do not invent source labels. Use only labels you see in the input.`;
 
-export const analystUser = ({ query, task, inputs = [] }) => {
+export const analystUser = ({ query, task, inputs = [], memories = [] }) => {
   const claims = inputs.flatMap((o) => o.claims ?? []);
   return [
     `Main question: ${query}`,
     `Your task (${task.id}): ${task.goal}`,
     `Findings:\n${formatFindings(inputs)}`,
     `Claims you can use:\n${formatClaims(claims)}`,
-  ].join('\n\n');
+    formatMemories(memories),
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 };
