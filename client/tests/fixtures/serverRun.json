@@ -1,0 +1,473 @@
+{
+  "run": {
+    "id": "507f1f77bcf86cd799439011",
+    "query": "Does sleep help memory?",
+    "status": "done",
+    "round": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "taskId": "critic-r1",
+        "gaps": ["Naps rest on a blog post"],
+        "conflicts": [
+          {
+            "description": "The size of the effect is disputed",
+            "claimIds": ["c3"]
+          }
+        ],
+        "weakClaims": [
+          {
+            "claimId": "c2",
+            "reason": "Blog source only"
+          }
+        ],
+        "followUps": [
+          {
+            "id": "r1-f1",
+            "agent": "researcher",
+            "goal": "Find peer-reviewed evidence on naps",
+            "status": "done"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "taskId": "critic-r2",
+        "gaps": [],
+        "conflicts": [],
+        "weakClaims": [],
+        "followUps": []
+      }
+    ],
+    "memoriesUsed": [
+      {
+        "id": "m1",
+        "researchId": "507f1f77bcf86cd799439000",
+        "query": "How does sleep work?",
+        "summary": "Sleep has several stages.",
+        "score": 0.74
+      }
+    ],
+    "plan": {
+      "tasks": []
+    },
+    "report": {
+      "title": "Sleep and memory",
+      "answer": "Sleep helps memory [s3][s1]. Naps may help too [s2]. Your notes agree [s4].",
+      "keyTakeaways": ["Sleep matters."],
+      "limitations": ["Nap evidence is thin."],
+      "summary": "Sleep consolidates memory.",
+      "topics": ["sleep", "memory"],
+      "rounds": [
+        {
+          "round": 1,
+          "taskId": "critic-r1",
+          "gaps": ["Naps rest on a blog post"],
+          "conflicts": [
+            {
+              "description": "The size of the effect is disputed",
+              "claimIds": ["c3"]
+            }
+          ],
+          "weakClaims": [
+            {
+              "claimId": "c2",
+              "reason": "Blog source only"
+            }
+          ],
+          "followUps": [
+            {
+              "id": "r1-f1",
+              "agent": "researcher",
+              "goal": "Find peer-reviewed evidence on naps",
+              "status": "done"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "taskId": "critic-r2",
+          "gaps": [],
+          "conflicts": [],
+          "weakClaims": [],
+          "followUps": []
+        }
+      ],
+      "sections": {
+        "verified": [
+          {
+            "id": "c1",
+            "text": "Sleep consolidates memory.",
+            "confidence": 0.85,
+            "sourceIds": ["s1", "s3"],
+            "evidence": {
+              "for": ["s1", "s3"],
+              "against": []
+            },
+            "notes": []
+          }
+        ],
+        "conflicting": [
+          {
+            "id": "c3",
+            "text": "The effect is large.",
+            "confidence": 0.52,
+            "sourceIds": ["s1"],
+            "evidence": {
+              "for": ["s1"],
+              "against": ["s3"]
+            },
+            "notes": []
+          }
+        ],
+        "uncertain": [
+          {
+            "id": "c2",
+            "text": "Naps help memory.",
+            "confidence": 0.3,
+            "sourceIds": ["s2"],
+            "evidence": {
+              "for": ["s2"],
+              "against": []
+            },
+            "notes": ["Critic: Blog source only"]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "id": "s3",
+          "url": "https://www.nature.com/articles/sleep",
+          "title": "Sleep consolidates memory",
+          "domain": "nature.com",
+          "publishedAt": "2025-06-01",
+          "snippet": "Research on sleep.",
+          "credibility": 0.92,
+          "relevance": 0.8,
+          "freshness": 0.71,
+          "score": 0.84
+        },
+        {
+          "id": "s1",
+          "url": "https://www.cdc.gov/sleep",
+          "title": "Sleep and memory",
+          "domain": "cdc.gov",
+          "publishedAt": "2026-09-10",
+          "snippet": "Sleep consolidates memory.",
+          "credibility": 0.95,
+          "relevance": 0.8,
+          "freshness": 0.95,
+          "score": 0.9
+        },
+        {
+          "id": "s2",
+          "url": "https://someone.medium.com/naps",
+          "title": "Why I nap",
+          "domain": "someone.medium.com",
+          "publishedAt": "2019-03-01",
+          "snippet": "My nap routine.",
+          "credibility": 0.25,
+          "relevance": 0.8,
+          "freshness": 0.17,
+          "score": 0.43
+        },
+        {
+          "id": "s4",
+          "url": "document://abc123#4",
+          "title": "my-notes.pdf",
+          "domain": "uploaded document",
+          "publishedAt": null,
+          "snippet": "From the upload.",
+          "credibility": 0.7,
+          "relevance": 0.8,
+          "freshness": null,
+          "score": 0.74
+        }
+      ]
+    },
+    "error": null,
+    "usage": null,
+    "documentIds": [],
+    "createdAt": "2026-11-25T10:00:00.000Z",
+    "finishedAt": "2026-11-25T10:00:00.000Z",
+    "tasks": [
+      {
+        "id": "t1",
+        "agent": "researcher",
+        "goal": "Find evidence",
+        "dependsOn": [],
+        "spawnedBy": null,
+        "status": "done",
+        "round": 1,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "verify",
+        "agent": "factChecker",
+        "goal": "Check the claims",
+        "dependsOn": ["t1"],
+        "spawnedBy": null,
+        "status": "done",
+        "round": 1,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "critic-r1",
+        "agent": "critic",
+        "goal": "Challenge the conclusions (round 1)",
+        "dependsOn": ["verify"],
+        "spawnedBy": null,
+        "status": "done",
+        "round": 1,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "r1-f1",
+        "agent": "researcher",
+        "goal": "Find peer-reviewed evidence on naps",
+        "dependsOn": [],
+        "spawnedBy": "critic-r1",
+        "status": "done",
+        "round": 1,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "verify-r1",
+        "agent": "factChecker",
+        "goal": "Check the new claims from round 1",
+        "dependsOn": ["r1-f1"],
+        "spawnedBy": null,
+        "status": "done",
+        "round": 1,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "critic-r2",
+        "agent": "critic",
+        "goal": "Challenge the conclusions (round 2)",
+        "dependsOn": ["verify-r1"],
+        "spawnedBy": null,
+        "status": "done",
+        "round": 2,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      },
+      {
+        "id": "report",
+        "agent": "summarizer",
+        "goal": "Write the final answer with citations",
+        "dependsOn": ["critic-r2"],
+        "spawnedBy": null,
+        "status": "done",
+        "round": 1,
+        "output": null,
+        "startedAt": "2026-11-25T10:00:00.000Z",
+        "endedAt": "2026-11-25T10:00:00.000Z"
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Sleep consolidates memory.",
+        "status": "verified",
+        "confidence": 0.85,
+        "sourceIds": ["s1", "s3"],
+        "taskIds": ["t1"],
+        "evidence": {
+          "for": ["s1", "s3"],
+          "against": []
+        },
+        "notes": []
+      },
+      {
+        "id": "c2",
+        "text": "Naps help memory.",
+        "status": "uncertain",
+        "confidence": 0.3,
+        "sourceIds": ["s2"],
+        "taskIds": ["t1"],
+        "evidence": {
+          "for": ["s2"],
+          "against": []
+        },
+        "notes": ["Critic: Blog source only"]
+      },
+      {
+        "id": "c3",
+        "text": "The effect is large.",
+        "status": "conflicting",
+        "confidence": 0.52,
+        "sourceIds": ["s1"],
+        "taskIds": ["t1"],
+        "evidence": {
+          "for": ["s1"],
+          "against": ["s3"]
+        },
+        "notes": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://www.cdc.gov/sleep",
+        "title": "Sleep and memory",
+        "domain": "cdc.gov",
+        "publishedAt": "2026-09-10T00:00:00.000Z",
+        "snippet": "Sleep consolidates memory.",
+        "credibility": 0.95,
+        "relevance": 0.8,
+        "freshness": 0.95,
+        "score": 0.9
+      },
+      {
+        "id": "s2",
+        "url": "https://someone.medium.com/naps",
+        "title": "Why I nap",
+        "domain": "someone.medium.com",
+        "publishedAt": "2019-03-01T00:00:00.000Z",
+        "snippet": "My nap routine.",
+        "credibility": 0.25,
+        "relevance": 0.8,
+        "freshness": 0.17,
+        "score": 0.43
+      },
+      {
+        "id": "s3",
+        "url": "https://www.nature.com/articles/sleep",
+        "title": "Sleep consolidates memory",
+        "domain": "nature.com",
+        "publishedAt": "2025-06-01T00:00:00.000Z",
+        "snippet": "Research on sleep.",
+        "credibility": 0.92,
+        "relevance": 0.8,
+        "freshness": 0.71,
+        "score": 0.84
+      },
+      {
+        "id": "s4",
+        "url": "document://abc123#4",
+        "title": "my-notes.pdf",
+        "domain": "uploaded document",
+        "publishedAt": null,
+        "snippet": "From the upload.",
+        "credibility": 0.7,
+        "relevance": 0.8,
+        "freshness": null,
+        "score": 0.74
+      }
+    ]
+  },
+  "summary": {
+    "id": "507f1f77bcf86cd799439011",
+    "query": "Does sleep help memory?",
+    "status": "done",
+    "round": 2,
+    "title": "Sleep and memory",
+    "createdAt": "2026-11-25T10:00:00.000Z",
+    "finishedAt": "2026-11-25T10:00:00.000Z"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "t1",
+        "agent": "researcher",
+        "goal": "Find evidence",
+        "status": "done",
+        "round": 1
+      },
+      {
+        "id": "verify",
+        "agent": "factChecker",
+        "goal": "Check the claims",
+        "status": "done",
+        "round": 1
+      },
+      {
+        "id": "critic-r1",
+        "agent": "critic",
+        "goal": "Challenge the conclusions (round 1)",
+        "status": "done",
+        "round": 1
+      },
+      {
+        "id": "r1-f1",
+        "agent": "researcher",
+        "goal": "Find peer-reviewed evidence on naps",
+        "status": "done",
+        "round": 1
+      },
+      {
+        "id": "verify-r1",
+        "agent": "factChecker",
+        "goal": "Check the new claims from round 1",
+        "status": "done",
+        "round": 1
+      },
+      {
+        "id": "critic-r2",
+        "agent": "critic",
+        "goal": "Challenge the conclusions (round 2)",
+        "status": "done",
+        "round": 2
+      },
+      {
+        "id": "report",
+        "agent": "summarizer",
+        "goal": "Write the final answer with citations",
+        "status": "done",
+        "round": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "t1",
+        "to": "verify",
+        "kind": "dependency"
+      },
+      {
+        "from": "verify",
+        "to": "critic-r1",
+        "kind": "dependency"
+      },
+      {
+        "from": "critic-r1",
+        "to": "r1-f1",
+        "kind": "followup"
+      },
+      {
+        "from": "r1-f1",
+        "to": "verify-r1",
+        "kind": "dependency"
+      },
+      {
+        "from": "verify-r1",
+        "to": "critic-r2",
+        "kind": "dependency"
+      },
+      {
+        "from": "critic-r2",
+        "to": "report",
+        "kind": "dependency"
+      }
+    ]
+  },
+  "memory": {
+    "id": "m1",
+    "researchId": "507f1f77bcf86cd799439000",
+    "query": "How does sleep work?",
+    "summary": "Sleep has several stages.",
+    "topics": ["sleep"],
+    "createdAt": "2026-11-25T10:00:00.000Z"
+  }
+}
