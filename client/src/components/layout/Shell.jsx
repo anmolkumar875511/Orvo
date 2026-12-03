@@ -5,7 +5,7 @@ export function Shell() {
   return (
     <div className="min-h-dvh">
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl px-5 py-12">
+      <main className="mx-auto w-full max-w-7xl px-5 py-10">
         <Outlet />
       </main>
     </div>
