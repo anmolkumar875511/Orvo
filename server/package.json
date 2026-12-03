@@ -11,7 +11,9 @@
     "start": "node src/server.js",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "demo:export": "node scripts/demo-export.js",
+    "demo:import": "node scripts/demo-import.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
