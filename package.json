@@ -8,7 +8,10 @@
     "dev:client": "npm --prefix client run dev",
     "lint": "npm --prefix server run lint && npm --prefix client run lint",
     "test": "npm --prefix server test && npm --prefix client test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "demo:export": "npm --prefix server run demo:export --",
+    "demo:import": "npm --prefix server run demo:import --",
+    "build": "npm --prefix client run build"
   },
   "devDependencies": {
     "prettier": "^3.3.3"
